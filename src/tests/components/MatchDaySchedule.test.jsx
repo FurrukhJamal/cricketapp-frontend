@@ -44,4 +44,22 @@ describe("Tests for match day schedule", ()=>{
         expect(await screen.findByText(/there is no match today/i)).toBeInTheDocument()
 
     })
+
+    test("If there is a match today it should display the match with team Names, along with a start match button", async()=>{
+        render(
+            <AuthProvider initialUser = {{
+                name : "Test User",
+                email : "us@ex.com",
+                role : "admin"
+            }}
+            >
+                <MatchDaySchedule/>
+            </AuthProvider>
+        )
+
+        expect(await screen.findByText(/today's match/i)).toBeInTheDocument()
+        expect(await screen.findByTestId("matchday-team1")).toHaveTextContent("Karachi Kings")
+        expect(await screen.findByTestId("matchday-team2")).toHaveTextContent("Hyderabad Kingsmen")
+        expect(await screen.findByRole("button", {name : "Start Match"})).toBeInTheDocument()
+    })
 })

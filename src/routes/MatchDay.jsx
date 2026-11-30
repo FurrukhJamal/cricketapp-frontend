@@ -1,11 +1,14 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import NavBar from '../components/Navbar'
 import "./matchDay.scss"
 import AppTest from '../components/dragndroptest/AppTest'
 import Starting11 from '../components/starting11/Starting11'
 import MatchDaySchedule from '../components/MatchDaySchedule'
+import { AuthContext } from '../context/AuthProvider'
+import MatchDayMatchControlPanel from '../components/MatchDayMatchControlPanel'
 
 function MatchDay() {
+  const{matchStarted} = useContext(AuthContext)
   return (
     <>
         <NavBar/>
@@ -21,7 +24,9 @@ function MatchDay() {
               
             </div>
 
-            <MatchDaySchedule/>
+            {!matchStarted && (<MatchDaySchedule/>)}
+            {matchStarted && (<MatchDayMatchControlPanel/>)}
+            
             
             
         </div>

@@ -15,8 +15,11 @@ export const AuthProvider = ({children, initialUser = {}})=>{
     const [user, setUser] = useState(initialUser)
     const [error, setError] = useState(false)
     const [errorMessage, setErrorMessage] = useState(null)
+    const [matchStarted, setMatchStarted] = useState(false)
   return (
     <AuthContext.Provider value = {{
+        matchStarted,
+        setMatchStarted,
         user,
         setUser,
         errorMessage,

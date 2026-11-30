@@ -1,10 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import "./MatchDaySchedule.scss"
 import { matchdaySchedule } from '../constants/testData/schedule' //comment when done testing with fake data
+import Button from 'react-bootstrap/Button'
+import { AuthContext } from '../context/AuthProvider'
 
 function MatchDaySchedule() {
   const[matchToday, setMatchToday] = useState(false)
   const[sortedSchedule, setSortedSchedule] = useState([])
+  const {setMatchStarted} = useContext(AuthContext)
     
     // useEffect(()=>{
     //     (async()=>{
@@ -31,7 +34,11 @@ function MatchDaySchedule() {
         console.log("s : ", s)
         setSortedSchedule(s)
         setMatchToday(true)
-    })
+    }, []) //comment out this useEffect when done testing using fake data
+
+    function handleMatchStart(){
+        setMatchStarted(true)
+    }
   
     return (
         <div className = "matchDayScheduleContainer">
@@ -54,22 +61,27 @@ function MatchDaySchedule() {
                     </div> */}
 
                     <div  className='fixtureContainer'>
-                        <div className = "fixtureTeamContainer">
-                        <div>
-                            <img src={sortedSchedule[0].teams[0].logo} alt="" />
-                        </div>
-                        <h4>{sortedSchedule[0].teams[0].name}</h4>
+                        <div data-testid = "matchday-team1" className = "fixtureTeamContainer">
+                            <div >
+                                <img src={sortedSchedule[0].teams[0].logo} alt="" />
+                            </div>
+                            <h4>{sortedSchedule[0].teams[0].name}</h4>
                         </div>
                         <h2>VS</h2>
 
-                        <div className = "fixtureTeamContainer">
-                        <div>
-                            <img src={sortedSchedule[0].teams[1].logo} alt="" />
-                        </div>
-                        <h4>{sortedSchedule[0].teams[1].name}</h4>
+                        <div data-testid = "matchday-team2" className = "fixtureTeamContainer">
+                            <div >
+                                <img src={sortedSchedule[0].teams[1].logo} alt="" />
+                            </div>
+                            <h4>{sortedSchedule[0].teams[1].name}</h4>
                         </div>
                         
                     </div>
+
+                    <div style = {{display : "flex", justifyContent : "center", margin : 10}}>
+                        <Button onClick = {handleMatchStart} variant="primary">Start Match</Button>
+                    </div>
+                    
                 </div>
             )}
         </div>
