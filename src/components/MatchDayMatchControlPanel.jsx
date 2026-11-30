@@ -1,8 +1,9 @@
 import React from 'react'
+import "./MatchDayMatchControlPanel.scss"
 
 function MatchDayMatchControlPanel() {
   return (
-    <div>
+    <div className='matchDayMatchControlPanel-conatiner'>
         <h1>Match Control Panel</h1>
     </div>
   )

@@ -50,5 +50,6 @@ describe("Tests for the route MatchDay", ()=>{
         await userEvent.click(startMatchButton)
         expect(screen.queryByRole("button", {name : "Start Match"})).toBeNull()
         expect(await screen.findByText("Match Control Panel")).toBeInTheDocument()
+        expect(screen.queryAllByText("/Starting 11/")).toHaveLength(0)
     })
 })

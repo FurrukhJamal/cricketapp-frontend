@@ -13,16 +13,19 @@ function MatchDay() {
     <>
         <NavBar/>
         <div className = "mainContainer">
-            <div className = "starting11sContainer"> 
-              <div className = "team1Container">
-                <Starting11 teamName = "Karachi King"/>
-              </div>
+            {!matchStarted && (
+              <div className = "starting11sContainer"> 
+                <div className = "team1Container">
+                  <Starting11 teamName = "Karachi King"/>
+                </div>
 
-              <div className = "team2Container">
-                <Starting11 teamName = "Quetta Gladiators"/>
+                <div className = "team2Container">
+                  <Starting11 teamName = "Quetta Gladiators"/>
+                </div>
+                
               </div>
-              
-            </div>
+            )}
+            
 
             {!matchStarted && (<MatchDaySchedule/>)}
             {matchStarted && (<MatchDayMatchControlPanel/>)}
