@@ -7,7 +7,7 @@ import { AuthContext } from '../context/AuthProvider'
 function MatchDaySchedule() {
   const[matchToday, setMatchToday] = useState(false)
   const[sortedSchedule, setSortedSchedule] = useState([])
-  const {setMatchStarted} = useContext(AuthContext)
+  const {setMatchStarted, setMatchDayTeam1, setMatchDayTeam2} = useContext(AuthContext)
     
     // useEffect(()=>{
     //     (async()=>{
@@ -33,6 +33,9 @@ function MatchDaySchedule() {
         let s = [...matchdaySchedule].sort((a, b)=> a.date - b.date)
         console.log("s : ", s)
         setSortedSchedule(s)
+        //set teams name for the match to be used by outer component
+        setMatchDayTeam1(s[0].teams[0].name)
+        setMatchDayTeam2(s[0].teams[1].name)
         setMatchToday(true)
     }, []) //comment out this useEffect when done testing using fake data
 

@@ -8,7 +8,8 @@ import { AuthContext } from '../context/AuthProvider'
 import MatchDayMatchControlPanel from '../components/MatchDayMatchControlPanel'
 
 function MatchDay() {
-  const{matchStarted} = useContext(AuthContext)
+  const{matchStarted, matchDayTeam1, matchDayTeam2} = useContext(AuthContext)
+  
   return (
     <>
         <NavBar/>
@@ -28,7 +29,7 @@ function MatchDay() {
             
 
             {!matchStarted && (<MatchDaySchedule/>)}
-            {matchStarted && (<MatchDayMatchControlPanel/>)}
+            {matchStarted && (<MatchDayMatchControlPanel team1 = {matchDayTeam1} team2 = {matchDayTeam2}/>)}
             
             
             
