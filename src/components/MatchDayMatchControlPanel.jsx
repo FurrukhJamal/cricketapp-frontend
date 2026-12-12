@@ -1,6 +1,7 @@
 import React, {useState} from 'react'
 import "./MatchDayMatchControlPanel.scss"
 import { Button } from 'react-bootstrap'
+import BattingComponent from './BattingComponent'
 
 function MatchDayMatchControlPanel({team1, team2}) {
   const[battingTeamSelected, setBattingTeamSelected] = useState(false)
@@ -50,11 +51,7 @@ function MatchDayMatchControlPanel({team1, team2}) {
         )}
 
         {/* div to appear after batting team is selected */}
-        {battingTeamSelected && (
-          <div>
-            <h1>Team Sheet</h1>
-          </div>
-        )}
+        {battingTeamSelected && (<BattingComponent/>)}
     </div>
   )
 }
