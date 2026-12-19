@@ -6,6 +6,7 @@ import BattingComponent from './BattingComponent'
 function MatchDayMatchControlPanel({team1, team2}) {
   const[battingTeamSelected, setBattingTeamSelected] = useState(false)
   const[battingTeam, setBattingTeam] = useState("")
+  const[bowlingTeam, setBowlingTeam] = useState("")
   const[battingTeamSelectionMade, setBattingTeamSelectionMade] = useState(false)
   
   function handleBattingTeamChange(event){
@@ -13,6 +14,12 @@ function MatchDayMatchControlPanel({team1, team2}) {
       setBattingTeamSelectionMade(false)
     }
     setBattingTeam(event.target.value)
+    if(event.target.value == team1){
+      setBowlingTeam(team2)
+    }
+    else{
+      setBowlingTeam(team1)
+    }
     setBattingTeamSelectionMade(true)
   }
 
@@ -51,7 +58,7 @@ function MatchDayMatchControlPanel({team1, team2}) {
         )}
 
         {/* div to appear after batting team is selected */}
-        {battingTeamSelected && (<BattingComponent/>)}
+        {battingTeamSelected && (<BattingComponent battingTeam = {battingTeam} bowlingTeam = {bowlingTeam}/>)}
     </div>
   )
 }
