@@ -32,30 +32,72 @@ function BattingComponent({battingTeam, bowlingTeam}) {
   const[bowlersEndBatsman, setBowlersEndBatsman] = useState({name : "", runs : "", balls : "", id : ""})
 
 
-  function handleCheckBoxChange(player){
-    const isSelected = battingPlayers.includes(player.id)
-    if(isSelected){
-      setBattingPlayers((prev)=> prev.filter((id)=> id !== player.id))
-    }
-    else if(battingPlayers.length < 2){
-      setBattingPlayers((prev)=> [...prev, player.id])
+  // function handleCheckBoxChange(player){
+  //   const isSelected = battingPlayers.includes(player.id)
+  //   if(isSelected){
+  //     if(battingPlayers[0] == player.id){
+  //       setStrikerBatsman({name : "", runs : "", balls : "", id : ""})
+  //     }
+  //     else if(battingPlayers[1] == player.id){
+  //       setBowlersEndBatsman({name : "", runs : "", balls : "", id : ""})
+  //     }
+  //     setBattingPlayers((prev)=> prev.filter((id)=> id !== player.id))
+  //   }
+  //   else if(battingPlayers.length < 2){
+  //     // if(battingPlayers[0] == player.id && battingPlayers.length == 2){
+  //     //   setStrikerBatsman({name : "", runs : "", balls : "", id : ""})
+  //     // }
+  //     setBattingPlayers((prev)=> [...prev, player.id])
       
+  //   }
+  // }
+
+  // useEffect(()=>{
+  //   if (battingPlayers.length == 1 && battingPlayers[0].id !== bowlersEndBatsman.id){
+  //       let result = batTeam.filter((p)=>p.id ==battingPlayers[0])
+  //       let name = result[0].name
+  //       setStrikerBatsman(prev=>({...prev, name, id : battingPlayers[0], runs : 0, balls : 0 }))
+  //     }
+
+  //     if (battingPlayers.length == 2){
+  //       let result = batTeam.filter((p)=>p.id ==battingPlayers[1])
+  //       let name = result[0].name
+  //       setBowlersEndBatsman(prev=>({...prev, name, id : battingPlayers[1], runs : 0, balls : 0 }))
+  //     }
+
+  //     console.log("Striker", strikerBatsman)
+  //   console.log("bowler", bowlersEndBatsman)    
+  // },[battingPlayers])
+
+
+  const emptyBatsman = { name: "", runs: "", balls: "", id: "" };
+
+function handleCheckBoxChange(player) {
+  const isSelected = battingPlayers.includes(player.id);
+
+  if (isSelected) {
+    // Unchecking: Remove from battingPlayers and clear the matching end
+    setBattingPlayers((prev) => prev.filter((id) => id !== player.id));
+
+    if (strikerBatsman.id === player.id) {
+      setStrikerBatsman(emptyBatsman);
+    } else if (bowlersEndBatsman.id === player.id) {
+      setBowlersEndBatsman(emptyBatsman);
+    }
+  } else if (battingPlayers.length < 2) {
+    // Checking: Add to battingPlayers and fill whichever end is currently empty
+    setBattingPlayers((prev) => [...prev, player.id]);
+
+    const newBatsman = { name: player.name, id: player.id, runs: 0, balls: 0 };
+
+    if (!strikerBatsman.id) {
+      setStrikerBatsman(newBatsman);
+    } else if (!bowlersEndBatsman.id) {
+      setBowlersEndBatsman(newBatsman);
     }
   }
+}
 
-  useEffect(()=>{
-    if (battingPlayers.length == 1){
-        let result = batTeam.filter((p)=>p.id ==battingPlayers[0])
-        let name = result[0].name
-        setStrikerBatsman(prev=>({...prev, name, id : battingPlayers[0], runs : 0, balls : 0 }))
-      }
-
-      if (battingPlayers.length == 2){
-        let result = batTeam.filter((p)=>p.id ==battingPlayers[1])
-        let name = result[0].name
-        setBowlersEndBatsman(prev=>({...prev, name, id : battingPlayers[1], runs : 0, balls : 0 }))
-      }
-  },[battingPlayers])
 
   return (
     <div className = "battingComponentContainer">
