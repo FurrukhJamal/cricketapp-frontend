@@ -31,7 +31,7 @@ function BattingComponent({battingTeam, bowlingTeam}) {
   const[battingPlayers , setBattingPlayers] = useState([])
   const[strikerBatsman, setStrikerBatsman] = useState({name : "", runs : "", balls : "", id : ""})
   const[bowlersEndBatsman, setBowlersEndBatsman] = useState({name : "", runs : "", balls : "", id : ""})
-
+  const[currentOver, setCurrentOver] = useState([1, 0, 4])
 
   // function handleCheckBoxChange(player){
   //   const isSelected = battingPlayers.includes(player.id)
@@ -155,32 +155,72 @@ function scoreRuns(run){
           </div>
 
           {/* scoring div */}
-          <div style = {{display : "flex", flexWrap : "wrap",flexDirection : "row", height : "20%", margin : "5px", backgroundColor : "yellow", width : "40%"}}>
-            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-              <Button onClick = {()=>scoreRuns(1)} variant = "success">1 Run</Button>
+          <div style = {{display : "flex", flexDirection : "column" , width : "40%" , height : "20%"}}>
+            <div style = {{display : "flex", flexWrap : "wrap",flexDirection : "row", margin : "5px", backgroundColor : "yellow", width : "100%"}}>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button onClick = {()=>scoreRuns(1)} variant = "success">1 Run</Button>
+              </div>
+              <div style = {{marginLeft : "5px" , marginBottom : "5px"}}>
+                <Button onClick = {()=>scoreRuns(2)} variant = "success">2 Runs</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">3 Runs</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">4 Runs</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">6 Runs</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "light">Dot Ball</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "warning">Out</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "warning">Out</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">Wide Ball</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">Wide 2 Runs</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">Wide 3 Runs</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">Wide 4 Runs</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">No Ball</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">No 2 R</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">No 3 R</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">No 4 R</Button>
+              </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "success">No 6 R</Button>
+              </div>
             </div>
-            <div style = {{marginLeft : "5px" , marginBottom : "5px"}}>
-              <Button onClick = {()=>scoreRuns(2)} variant = "success">2 Runs</Button>
+            {/* bowlers div */}
+            <div>
+              <h6>Bowlers Name</h6>
             </div>
-            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-              <Button variant = "success">3 Runs</Button>
+            <div style = {{display : "flex", flexDirection : "row"}}>
+              {currentOver.map((ball)=>(
+              <div style = {{backgroundColor : "red", color : "white", height : "30px", width : "30px", borderRadius : "15px", display : "flex", alignItems : "center", justifyContent : "center"}}>{ball}</div>
+            ))}
             </div>
-            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-              <Button variant = "success">4 Runs</Button>
-            </div>
-            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-              <Button variant = "success">6 Runs</Button>
-            </div>
-            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-              <Button variant = "light">Dot Ball</Button>
-            </div>
-            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-              <Button variant = "warning">Out</Button>
-            </div>
-            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-              <Button variant = "warning">Out</Button>
-            </div>
+            
           </div>
+          
         </div>
         
         
