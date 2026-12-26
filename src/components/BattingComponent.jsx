@@ -177,6 +177,9 @@ function scoreRuns(run){
             <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
               <Button variant = "warning">Out</Button>
             </div>
+            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+              <Button variant = "warning">Out</Button>
+            </div>
           </div>
         </div>
         
