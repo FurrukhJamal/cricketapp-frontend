@@ -29,3 +29,12 @@
     background-color: black;
     align-items:center;
 }
+
+.scoreRunsContainer {
+    display : flex;
+    align-items : center; 
+    justify-content : center;
+    background-color : green;
+    padding : 10px; 
+    border-radius : 8px;
+}

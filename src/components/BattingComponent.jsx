@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import "./BattingComponent.scss"
 import { starting11Data } from '../constants/testData/teamPlayerInfo'
 import Player from '../helpers/Player'
+import Button from 'react-bootstrap/Button';
 
 function getFakeStarting11(){
   return starting11Data.slice(0,11).map((player)=>{
@@ -98,7 +99,16 @@ function handleCheckBoxChange(player) {
   }
 }
 
+function scoreRuns(run){
+  if(run % 2 == 0){
+    //retains strike
+    setStrikerBatsman(prev => ({...prev , runs : prev.runs + run, balls : prev.balls + 1}))
+    
+  }
+  else {
 
+  }
+}
   return (
     <div className = "battingComponentContainer">
         <div style = {{display : "flex", width : "100%", flexDirection : "row", justifyContent : "center"}}>
@@ -130,7 +140,7 @@ function handleCheckBoxChange(player) {
               <h6 style={{display : "flex", flexDirection : "column" , alignItems : "center"}}>Striker's End</h6>
               <div style = {{display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
                 <p>{strikerBatsman?.name || ""}</p>
-                <p>16 (4)</p>
+                <p>{strikerBatsman?.runs || ""} ({strikerBatsman?.balls || ""})</p>
               </div>
               
             </div>
@@ -141,6 +151,31 @@ function handleCheckBoxChange(player) {
                 <p>4 (10)</p>
               </div>
               
+            </div>
+          </div>
+
+          {/* scoring div */}
+          <div style = {{display : "flex", flexWrap : "wrap",flexDirection : "row", height : "20%", margin : "5px", backgroundColor : "yellow", width : "40%"}}>
+            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+              <Button onClick = {()=>scoreRuns(1)} variant = "success">1 Run</Button>
+            </div>
+            <div style = {{marginLeft : "5px" , marginBottom : "5px"}}>
+              <Button onClick = {()=>scoreRuns(2)} variant = "success">2 Runs</Button>
+            </div>
+            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+              <Button variant = "success">3 Runs</Button>
+            </div>
+            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+              <Button variant = "success">4 Runs</Button>
+            </div>
+            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+              <Button variant = "success">6 Runs</Button>
+            </div>
+            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+              <Button variant = "light">Dot Ball</Button>
+            </div>
+            <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+              <Button variant = "warning">Out</Button>
             </div>
           </div>
         </div>
