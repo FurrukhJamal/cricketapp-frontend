@@ -129,7 +129,7 @@ function scoreRuns(run){
           {/* div for starting 11 */}
           <div style = {{backgroundColor : "gray", display : "flex", flexDirection : "column"}}>
             
-            {batTeam.map((player)=>{
+            {batTeam.map((player, index)=>{
               const isCheckeed = battingPlayers.includes(player.id)
               return(
               <div key = {player.id}>
@@ -149,7 +149,7 @@ function scoreRuns(run){
             <div className='strikerBowlerEndContainer'>
               <h6 style={{display : "flex", flexDirection : "column" , alignItems : "center"}}>Striker's End</h6>
               <div style = {{display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
-                <p>{strikerBatsman?.name || ""}</p>
+                <p data-testid = "strikersEndName">{strikerBatsman?.name || ""}</p>
                 <p>{strikerBatsman?.runs || ""} ({strikerBatsman?.balls || ""})</p>
               </div>
               
@@ -157,7 +157,7 @@ function scoreRuns(run){
             <div className='strikerBowlerEndContainer'>
               <h6 style = {{display : "flex", flexDirection : "column" , alignItems : "center"}}>Bowler's End</h6>
               <div style = {{display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
-                <p>{bowlersEndBatsman?.name || ""}</p>
+                <p data-testid = "bowlersEndName">{bowlersEndBatsman?.name || ""}</p>
                 <p>4 (10)</p>
               </div>
               

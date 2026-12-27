@@ -3,6 +3,7 @@ import BattingComponent from "../../components/BattingComponent"
 import { AuthProvider } from "../../context/AuthProvider"
 import { beforeEach } from "vitest"
 import { starting11Data } from "../../constants/testData/teamPlayerInfo"
+import userEvent from "@testing-library/user-event"
 
 describe("Batting Component tests", ()=>{
     afterEach(()=>{
@@ -38,4 +39,32 @@ describe("Batting Component tests", ()=>{
     //         method : "GET"
     //     }))
     // })
+
+    test("selection of batsman working", async()=>{
+        render(
+            <AuthProvider initialUser={{
+                name : "Test User",
+                email : "user@ex.com",
+                role : "admin"
+            }}>
+                <BattingComponent battingTeam={"Karachi Kings"} bowlingTeam={"Islamabad United"}/>
+            </AuthProvider>
+        )
+        const checkbox1 = screen.getByRole("checkbox", {name : "Imad Wasim"})
+        await userEvent.click(checkbox1)
+        expect(checkbox1).toBeChecked()
+        expect(await screen.findByTestId("strikersEndName")).toHaveTextContent("Imad Wasim")
+
+        const checkbox2 = screen.getByRole("checkbox", {name : "Babar Azam"})
+        await userEvent.click(checkbox2)
+        expect(checkbox1).toBeChecked()
+        expect(await screen.findByTestId("bowlersEndName")).toHaveTextContent("Babar Azam")
+
+        await userEvent.click(checkbox1)
+        await userEvent.click(checkbox2)
+        expect(checkbox1).not.toBeChecked()
+        expect(checkbox2).not.toBeChecked()
+        expect(await screen.findByTestId("strikersEndName")).toHaveTextContent("")
+        expect(await screen.findByTestId("bowlersEndName")).toHaveTextContent("")
+    })
 })
