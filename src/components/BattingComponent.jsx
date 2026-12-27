@@ -40,7 +40,10 @@ function BattingComponent({battingTeam, bowlingTeam}) {
   const[battingPlayers , setBattingPlayers] = useState([])
   const[strikerBatsman, setStrikerBatsman] = useState({name : "", runs : "", balls : "", id : ""})
   const[bowlersEndBatsman, setBowlersEndBatsman] = useState({name : "", runs : "", balls : "", id : ""})
-  const[currentOver, setCurrentOver] = useState([1, 0, 4])
+  const[currentOver, setCurrentOver] = useState([])
+  const[matchOvers, setMatchOvers] = useState({overs : 0, ballsDelivered : 0})
+  const[teamScore, setTeamScore] = useState(0)
+  const[wickets, setWickets] = useState(0)
 
   // function handleCheckBoxChange(player){
   //   const isSelected = battingPlayers.includes(player.id)
@@ -115,7 +118,18 @@ function scoreRuns(run){
     
   }
   else {
-
+    //rotating strike
+    const updatedBatsman = {
+      name : strikerBatsman.name,
+      id : strikerBatsman.id,
+      runs : strikerBatsman.runs + run,
+      balls : strikerBatsman.balls + 1
+    }
+    setStrikerBatsman(bowlersEndBatsman)
+    setBowlersEndBatsman(updatedBatsman)
+    //updating scores
+    setTeamScore((prev)=>prev + run)
+    setMatchOvers((prev)=>({...prev , ballsDelivered : prev.ballsDelivered + 1}))
   }
 }
   return (
@@ -150,7 +164,7 @@ function scoreRuns(run){
               <h6 style={{display : "flex", flexDirection : "column" , alignItems : "center"}}>Striker's End</h6>
               <div style = {{display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
                 <p data-testid = "strikersEndName">{strikerBatsman?.name || ""}</p>
-                <p>{strikerBatsman?.runs || ""} ({strikerBatsman?.balls || ""})</p>
+                <p data-testid = "strikersEndScore">{strikerBatsman?.runs || ""} ({strikerBatsman?.balls || ""})</p>
               </div>
               
             </div>
@@ -158,13 +172,13 @@ function scoreRuns(run){
               <h6 style = {{display : "flex", flexDirection : "column" , alignItems : "center"}}>Bowler's End</h6>
               <div style = {{display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
                 <p data-testid = "bowlersEndName">{bowlersEndBatsman?.name || ""}</p>
-                <p>4 (10)</p>
+                <p data-testid = "bowlersEndScore">{bowlersEndBatsman?.runs || ""} ({bowlersEndBatsman?.balls || ""})</p>
               </div>
               
             </div>
             {/* score card */}
             <div style ={{padding : "10px", marginTop : "10px", display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
-              <h6>Score : 40/2</h6>
+              <h6 data-testid = "teamScore">Score : {teamScore}/{wickets}</h6>
               <h6>4.6 Overs</h6>
             </div>
           </div>

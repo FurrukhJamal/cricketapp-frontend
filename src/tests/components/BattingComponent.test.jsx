@@ -67,4 +67,35 @@ describe("Batting Component tests", ()=>{
         expect(await screen.findByTestId("strikersEndName")).toHaveTextContent("")
         expect(await screen.findByTestId("bowlersEndName")).toHaveTextContent("")
     })
+
+    test("scoring a single run reflects on total score, batsmans score and balls faced", async()=>{
+        render(
+            <AuthProvider initialUser={{
+                name : "Test User",
+                email : "user@ex.com",
+                role : "admin"
+            }}>
+                <BattingComponent battingTeam={"Karachi Kings"} bowlingTeam={"Islamabad United"}/>
+            </AuthProvider>
+        )
+
+        const checkbox1 = screen.getByRole("checkbox", {name : "Imad Wasim"})
+        await userEvent.click(checkbox1)
+        expect(checkbox1).toBeChecked()
+        expect(await screen.findByTestId("strikersEndName")).toHaveTextContent("Imad Wasim")
+
+        const checkbox2 = screen.getByRole("checkbox", {name : "Babar Azam"})
+        await userEvent.click(checkbox2)
+        expect(checkbox1).toBeChecked()
+        expect(await screen.findByTestId("bowlersEndName")).toHaveTextContent("Babar Azam")
+
+        const singleRunButton = screen.getByRole("button", {name : "1 Run"})
+        await userEvent.click(singleRunButton)
+
+        //testing strike rotation
+        expect(await screen.findByTestId("bowlersEndName")).toHaveTextContent("Imad Wasim")
+        expect(await screen.findByTestId("strikersEndName")).toHaveTextContent("Babar Azam")
+        expect(await screen.findByTestId("bowlersEndScore")).toHaveTextContent("1 (1)")
+        expect(await screen.findByTestId("teamScore")).toHaveTextContent("Score : 1/0")
+    })
 })
