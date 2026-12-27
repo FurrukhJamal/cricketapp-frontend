@@ -10,9 +10,18 @@ function getFakeStarting11(){
   })
 }
 
+function getFakeBowlersList(){
+  return starting11Data.slice(0,11).map((player)=>{
+    if(player.playerType == "bowler" || player.playerType == "Allrounder"){
+      return new Player(player.id, player.name)
+    }
+  })
+}
+
 function BattingComponent({battingTeam, bowlingTeam}) {
   const batTeam = getFakeStarting11() //comment when done testing with fake data for css
   const[batting, setBatting] = useState([])
+  const[opponentBowlers , setOpponentBowlers] = useState(()=>getFakeBowlersList())
   
   // useEffect(()=>{
   //   (async()=>{
@@ -111,6 +120,7 @@ function scoreRuns(run){
 }
   return (
     <div className = "battingComponentContainer">
+        
         <div style = {{display : "flex", width : "100%", flexDirection : "row", justifyContent : "center"}}>
           <h1>Team Sheet</h1>
         </div>
@@ -152,6 +162,11 @@ function scoreRuns(run){
               </div>
               
             </div>
+            {/* score card */}
+            <div style ={{padding : "10px", marginTop : "10px", display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
+              <h6>Score : 40/2</h6>
+              <h6>4.6 Overs</h6>
+            </div>
           </div>
 
           {/* scoring div */}
@@ -175,9 +190,7 @@ function scoreRuns(run){
               <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
                 <Button variant = "light">Dot Ball</Button>
               </div>
-              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
-                <Button variant = "warning">Out</Button>
-              </div>
+              
               <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
                 <Button variant = "warning">Out</Button>
               </div>
@@ -208,6 +221,9 @@ function scoreRuns(run){
               <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
                 <Button variant = "success">No 6 R</Button>
               </div>
+              <div style = {{marginLeft : "5px", marginBottom : "5px"}}>
+                <Button variant = "info">End Over</Button>
+              </div>
             </div>
             {/* bowlers div */}
             <div>
@@ -220,7 +236,18 @@ function scoreRuns(run){
             </div>
             
           </div>
-          
+          {/* bowlers list div */}
+          <div style = {{margin : "10px", width : "30%"}}>
+            <div style = {{display : "flex", flexDirection: "column",  justifyContent : "center", alignItems : "center"}}>
+              <h4>Bowlers</h4>
+              {opponentBowlers.map((player)=>(
+                <div>
+                  <h6>{player?.name}</h6>
+                </div>
+              ))}
+            </div>
+            
+          </div>
         </div>
         
         
