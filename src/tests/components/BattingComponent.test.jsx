@@ -97,5 +97,6 @@ describe("Batting Component tests", ()=>{
         expect(await screen.findByTestId("strikersEndName")).toHaveTextContent("Babar Azam")
         expect(await screen.findByTestId("bowlersEndScore")).toHaveTextContent("1 (1)")
         expect(await screen.findByTestId("teamScore")).toHaveTextContent("Score : 1/0")
+        expect(await screen.findByTestId("matchOvers")).toHaveTextContent("0.1 Overs")
     })
 })

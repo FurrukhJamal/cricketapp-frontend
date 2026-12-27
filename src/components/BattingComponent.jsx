@@ -110,6 +110,17 @@ function handleCheckBoxChange(player) {
     }
   }
 }
+function updateBatsmanScoresInTheList(strikersEnd, bowlersEnd){
+  batTeam.map((player)=>{
+    if(player.id == strikersEnd.id || player.id == bowlersEnd.id){
+      const updatedPlayer = new Player(player.id, player.name)
+      updatedPlayer.runs = player.runs
+      updatedPlayer.ballsFaced = player.balls
+      return updatedPlayer
+    }
+    return player
+  })
+}
 
 function scoreRuns(run){
   if(run % 2 == 0){
@@ -130,6 +141,7 @@ function scoreRuns(run){
     //updating scores
     setTeamScore((prev)=>prev + run)
     setMatchOvers((prev)=>({...prev , ballsDelivered : prev.ballsDelivered + 1}))
+    updateBatsmanScoresInTheList(strikerBatsman, bowlersEndBatsman)
   }
 }
   return (
@@ -179,7 +191,7 @@ function scoreRuns(run){
             {/* score card */}
             <div style ={{padding : "10px", marginTop : "10px", display : "flex", flexDirection : "row", justifyContent : "space-between"}}>
               <h6 data-testid = "teamScore">Score : {teamScore}/{wickets}</h6>
-              <h6>4.6 Overs</h6>
+              <h6 data-testid = "matchOvers">{matchOvers.overs}.{matchOvers.ballsDelivered} Overs</h6>
             </div>
           </div>
 
